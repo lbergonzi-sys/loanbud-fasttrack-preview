@@ -1,0 +1,248 @@
+/* v2-top.css · model v2 refinements for header, #glance, #stage, #truth, #mid
+ * Linked after every other sheet and left unlayered, so these rules win over the page's layered CSS.
+ * Goal: lighter reading, more air, one accent at a time. Nothing here removes an element: it only calms.
+ * Uses the page tokens (--ft-*). No new colours, no new motifs, no new motion. */
+
+/* ---------- phone bar: it rests while an Apply button of the page is already on screen (class set by the page script) ---------- */
+.ft-bar{transition:transform 260ms var(--ft-ease-out),visibility 0s linear 0s}
+.ft-bar.is-rest{transform:translateY(105%);visibility:hidden;transition:transform 260ms var(--ft-ease-out),visibility 0s linear 260ms}
+html.motion-paused .ft-bar,html.motion-paused .ft-bar.is-rest{transition:none}
+@media (prefers-reduced-motion:reduce){.ft-bar,.ft-bar.is-rest{transition:none}}
+
+/* ---------- rhythm: more air between blocks ---------- */
+#glance,#stage,#truth{padding-block:clamp(40px,6vw,72px)}
+#glance h2,#stage h2,#truth h2,#mid h2{letter-spacing:-.005em}
+#stage .ft-intro,#truth .ft-intro{margin-top:10px;font-size:1.0625rem;line-height:1.5;max-width:38em}
+
+/* ---------- at a glance: one lead line, then a spec sheet ---------- */
+#glance .ft-glance__grid{gap:var(--ft-s-5)}
+#glance .ft-answer{margin-top:var(--ft-s-3);font-size:var(--ft-fs-body);line-height:1.6;font-weight:400;color:var(--ft-text);max-width:34em}
+#glance .ft-answer strong{display:block;margin-bottom:10px;font:500 var(--ft-fs-lead)/1.4 var(--ft-font-display);color:var(--ft-ink)}
+#glance .ft-facts{display:grid;border-top:0}
+#glance .ft-facts>div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:2px 12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--ft-line)}
+#glance .ft-facts>div:first-child{border-top:1px solid var(--ft-line)}
+#glance .ft-facts dt{font:600 .75rem/1.6 var(--ft-font-display);letter-spacing:.07em;text-transform:uppercase;color:var(--ft-lake)}
+#glance .ft-facts dd{margin:0;font-size:.875rem;line-height:1.5;color:var(--ft-text)}
+#glance .ft-facts dd strong{display:block;font:600 1.0625rem/1.35 var(--ft-font-display);color:var(--ft-ink)}
+#glance .ft-glance__r .ft-fine{margin-top:var(--ft-s-4);line-height:1.5;color:var(--ft-muted)}
+#glance .ft-glance__r .ft-fine+.ft-fine{margin-top:10px}
+#glance .ft-updated{margin-top:10px}
+@media (min-width:48em){
+  #glance .ft-facts{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:var(--ft-s-6)}
+  #glance .ft-facts>div{display:block;padding:16px 0}
+  #glance .ft-facts>div:nth-child(3n+1){border-top:1px solid var(--ft-line)}
+  #glance .ft-facts dt{margin-bottom:4px}
+}
+@media (min-width:64em){
+  /* wide screens: each legal note sits under its own column instead of stacking under the facts (same order in the page source) */
+  #glance .ft-glance__grid{column-gap:var(--ft-s-7);row-gap:0;align-items:start}
+  #glance .ft-glance__r{display:contents}
+  #glance .ft-glance__grid>div:first-child{grid-column:1;grid-row:1}
+  #glance .ft-facts{grid-column:2;grid-row:1}
+  #glance .ft-facts dd{margin-top:0}
+  #glance .ft-glance__r .ft-fine{grid-column:1;grid-row:2;margin-top:var(--ft-s-4)}
+  #glance .ft-glance__r .ft-fine+.ft-fine{grid-column:2;margin-top:var(--ft-s-4)}
+  #glance .ft-updated{grid-column:1;grid-row:3;margin-top:10px}
+}
+
+/* ---------- stage tabs on phones: all four visible at once, no sideways scroll ---------- */
+@media (max-width:47.98em){
+  html.js #stage .ft-tabs__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;margin-inline:0;padding:0;-webkit-mask-image:none;mask-image:none}
+  #stage .ft-tab{justify-content:flex-start;padding:8px 12px;white-space:nowrap}
+}
+@media (max-width:63.98em){
+  #stage .ft-tab{border-width:1.5px}
+  #stage .ft-tab .ft-tabs__n{background:var(--ft-oasis-tint)}
+  #stage .ft-tab[aria-selected="true"] .ft-tabs__n{background:var(--ft-white);color:var(--ft-ink)}
+}
+#stage .ft-stage__grid{gap:var(--ft-s-5)}
+/* each tab is as tall as its own content: no reserved empty band under the shorter tabs */
+#stage .ft-stage__panels{min-height:0}
+@media (min-width:64em){#stage .ft-stage__grid{gap:var(--ft-s-7)}}
+
+/* ---------- the story: short beats, a steady stepper ---------- */
+#story .ft-stagefig,#how .ft-howfig{box-shadow:0 22px 48px -30px rgba(11,12,61,.28)}
+/* the signature corner is gentler on the two stage photos: at full size its curve sliced the head nearest the corner */
+#stage-photo,#how-photo{border-top-right-radius:clamp(36px,4vw,56px)}
+#story .ft-story__text{container-type:inline-size}
+#story .ft-story__label{margin-bottom:6px}
+#story .ft-beats{margin-top:var(--ft-s-3)}
+#story .ft-beat h3{font-size:clamp(1.1875rem,1.1rem + .45vw,1.4375rem);line-height:1.25}
+#story .ft-beat p{margin-top:10px;max-width:31em;line-height:1.55}
+#story .ft-beat .ft-cta{margin-top:var(--ft-s-3)}
+/* the runway drawing used to have no height and sat on top of the stepper: give it its own room */
+#story .ft-runway{height:auto;margin-top:var(--ft-s-3);margin-inline:0}
+#story .ft-stepper{gap:6px;margin-top:var(--ft-s-4)}
+#story .ft-stepper__go{padding:0 6px}
+#story .ft-stepper__n{width:min(44px,11.4vw);height:min(44px,11.4vw)}
+#story .ft-persona{margin-top:12px}
+@media (min-width:48em){
+  #story .ft-story{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--ft-s-5);align-items:start}
+  #story .ft-stepper__n{width:44px;height:44px}
+}
+@container (min-width:390px){
+  #story .ft-stepper{gap:8px}
+  #story .ft-stepper__go{padding:0 12px}
+}
+@media (min-width:64em){#story .ft-story{gap:var(--ft-s-6)}}
+/* the stepper never jumps. Narrow text column: it sits right under the headline, above the beat it changes
+   (the beats differ a lot in height there). Wide text column: it stays below, and the beats share one height. */
+#story .ft-story__text{display:flex;flex-direction:column}
+@container (max-width:469.98px){
+  #story .ft-story__label,#story .ft-story__text>h2{order:-2}
+  #story .ft-stepper{order:-1;margin-top:var(--ft-s-3)}
+}
+/* wide text column: beat 3 keeps its paragraph at full width; the runway sits under it, beside the link */
+@container (min-width:470px){
+  #story .ft-beats{min-height:15.75rem;align-content:start}
+  #story .ft-beat[data-ft-beat="3"].is-on{display:grid;grid-template-columns:minmax(0,1fr) 240px;column-gap:var(--ft-s-4);align-items:start}
+  #story .ft-beat[data-ft-beat="3"].is-on>h3,#story .ft-beat[data-ft-beat="3"].is-on>p{grid-column:1/-1}
+  #story .ft-beat[data-ft-beat="3"].is-on>p:last-of-type{grid-column:1}
+  #story .ft-beat[data-ft-beat="3"].is-on>.ft-runway{grid-column:2;grid-row:3;margin-top:0}
+  #story .ft-runway .ft-3d-stage{block-size:116px}
+}
+
+/* ---------- use it for: the cards stay, the pointer tilt rests ---------- */
+#w-use{perspective:none;--ft-flip-h:0px;margin-top:var(--ft-s-4)}
+/* both faces share one grid cell, so a card is exactly as tall as its longer face: no fixed height, no inner scroll */
+#w-use[data-ft-ready] .ft-flip,#w-use[data-ft-ready] .ft-flip__inner{display:grid}
+#w-use[data-ft-ready] .ft-flip__face{position:relative;inset:auto;grid-area:1/1;overflow:visible}
+#w-use [data-fx-tilt]{rotate:none!important;translate:none!important}
+#w-use .ft-flip__face{gap:12px;box-shadow:0 20px 44px -30px rgba(11,12,61,.3)}
+#w-use .ft-flip .ph{--ar:2/1}
+#w-use .ft-flip--a .ph__img{--cx:0;--cy:.07;--cw:1;--ch:.5}
+#w-use .ft-flip--b .ph__img{--cx:0;--cy:.235;--cw:1;--ch:.332}
+#w-use .ft-flip h3{font-size:1.3125rem;margin-top:4px}
+#w-use .ft-flip__lede{font-size:1rem;line-height:1.5}
+#w-use .ft-flip__note{line-height:1.45;color:var(--ft-muted)}
+#w-use .ft-ex{line-height:1.5}
+#w-use .ft-ex b{font-size:1.125em}
+@media (min-width:48em){
+  #w-use .ft-flip__face--back{gap:14px;padding:var(--ft-s-4)}
+  #w-use .ft-flip__face--back .ft-ex{font-size:1.0625rem;line-height:1.55}
+}
+#w-use .ft-tag{background:var(--ft-oasis-tint)}
+/* the back of a card: its note sits in the middle of the card with the button right under it (no empty band above the button) */
+#w-use[data-ft-ready] .ft-flip__face--back{justify-content:center}
+#w-use[data-ft-ready] .ft-flip__face--back .ft-flip__btn{margin-top:var(--ft-s-2)}
+#w-use .ft-flip__btn{border-width:1.5px}
+@media (min-width:64em){#w-use{gap:var(--ft-s-5)}}
+
+/* ---------- how it works: the four step ladder, the photo beside it, the timing tool below ---------- */
+#how .ft-how{grid-template-columns:minmax(0,1fr);gap:var(--ft-s-5)}
+#how .ft-how__top{display:grid;gap:var(--ft-s-4);min-width:0}
+#how .ft-how__top>*{min-width:0}
+#how .ft-ladder{display:grid;gap:0;margin-top:0;counter-reset:none}
+#how .ft-ladder .ft-step{position:relative;grid-template-columns:44px minmax(0,1fr);gap:16px;padding-bottom:20px}
+#how .ft-ladder .ft-step:last-child{padding-bottom:0}
+#how .ft-ladder .ft-step:not(:last-child)::before{content:"";position:absolute;left:21px;top:50px;bottom:6px;width:2px;border-radius:1px;background:var(--ft-line)}
+#how .ft-ladder .ft-step__n{background:var(--ft-white);border:2px solid var(--ft-lake);color:var(--ft-ink);transition:background-color var(--ft-dur-1) var(--ft-ease-out),color var(--ft-dur-1) var(--ft-ease-out)}
+@media (hover:hover){#how .ft-ladder .ft-step__n:hover{background:var(--ft-oasis-tint)}}
+#how .ft-ladder .ft-step__n[aria-current="step"]{background:var(--ft-ink);border-color:var(--ft-ink);color:var(--ft-white)}
+#how .ft-ladder .ft-step h3{margin-top:10px;font-size:1.125rem;line-height:1.3}
+#how .ft-ladder .ft-step p{margin-top:4px;font-size:.9375rem;line-height:1.5;max-width:33em}
+@media (prefers-reduced-motion:reduce){#how .ft-ladder .ft-step__n{transition:none}}
+html.motion-paused #how .ft-ladder .ft-step__n{transition:none}
+#how .ft-howfig{margin-top:0}
+#how .ft-howfig .ph__img[data-step="4"]{--cx:0;--cy:.003;--cw:1;--ch:.993}
+/* step 3: the three people at the table, every head inside the frame (the full width cut the man standing on the left at the forehead) */
+#how .ft-howfig .ph__img[data-step="3"]{--cx:.25;--cy:.1;--cw:.75;--ch:.7383}
+/* the photo follows the step: the consult clip only shows while its own photo is the active one */
+#how-photo[data-how="3"] .ph__vid,#how-photo[data-how="4"] .ph__vid{opacity:0}
+/* emblem tile at step 1: kept, quieter. A small mark on its own chip in the corner; the photo under it stays sharp */
+#how .ft-howfig__tile{place-items:end start;padding:14px;background:none}
+#how .ft-howfig__tile img{box-sizing:content-box;width:24px;padding:9px 11px;border-radius:12px;background:var(--ft-white);box-shadow:0 8px 18px -10px rgba(11,12,61,.45)}
+@media (min-width:48em){
+  #how .ft-how__top{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:var(--ft-s-5);align-items:center}
+  #how .ft-how__head{grid-column:1}
+  #how .ft-ladder{grid-column:1}
+  /* the photo sits beside the ladder it follows, centred on the four steps */
+  #how .ft-howfig{grid-column:2;grid-row:2;align-self:center}
+}
+@media (min-width:64em){#how .ft-how__top{column-gap:var(--ft-s-6)}}
+
+/* timing tool: the lanes on one side, what it depends on beside them */
+#w-time{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--ft-s-4);box-shadow:0 20px 44px -30px rgba(11,12,61,.3)}
+#w-time>*{margin-top:0;min-width:0}
+#w-time .ft-time__main{display:grid;gap:12px}
+#w-time .ft-time__main>.ft-intro{margin-top:0;font-size:.9375rem}
+#w-time .ft-time__why{display:grid;gap:10px;align-content:start}
+#w-time .ft-time__lab{font:600 .75rem/1.6 var(--ft-font-display);letter-spacing:.07em;text-transform:uppercase;color:var(--ft-lake)}
+#w-time .ft-driver{margin-top:0}
+#w-time .ft-driver li{background:var(--ft-white)}
+#w-time .ft-edge{margin-top:6px;font-weight:400;line-height:1.5;color:var(--ft-text)}
+#w-time .ft-edge a{white-space:nowrap}
+/* one scale for both lanes: the smaller-amounts lane ends at Day 14 on the axis, the higher-amounts lane at Day 30 */
+#w-time .ft-lane--a::before{right:auto;width:calc(100%*14/30)}
+#w-time .ft-lane--a .ft-lane__fill{width:calc(100%*14/30)}
+#w-time .ft-lane--a .ft-lane__marker{transform:translateX(calc(var(--ft-p,0)*100cqw*14/30))}
+#w-time .ft-time__axis{position:relative}
+#w-time .ft-time__axis span:nth-child(2){position:absolute;left:calc(100%*14/30);transform:translateX(-50%)}
+@media (min-width:48em){
+  #w-time{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--ft-s-5);align-items:start}
+  #w-time .ft-time__why{align-self:stretch;padding-left:var(--ft-s-5);border-left:1px solid var(--ft-line)}
+  #w-time>.ft-js-hide{grid-column:1/-1}
+}
+
+/* ---------- fit check: three short tiles, a quiet note ---------- */
+#fit .ft-fit{gap:var(--ft-s-5)}
+#fit .ft-tiles{margin-top:var(--ft-s-4)}
+#fit .ft-tile{align-items:center;padding:14px 16px}
+#fit .ft-tile .ft-ico{background:var(--ft-oasis-tint);color:var(--ft-lake)}
+#fit .ft-tile h3{font-size:1.0625rem}
+#fit .ft-tile p{margin-top:2px;line-height:1.4}
+#fit .ft-fine{color:var(--ft-muted)}
+#fit .ft-not{margin-top:var(--ft-s-4);padding:14px 16px;border-left-width:3px;border-radius:0 var(--ft-r-ui) var(--ft-r-ui) 0;background:var(--ft-white);box-shadow:inset 0 0 0 1px var(--ft-line)}
+#fit .ft-not p{color:var(--ft-text);line-height:1.5}
+#w-docs{box-shadow:0 20px 44px -30px rgba(11,12,61,.3)}
+/* the progress ring uses the same green as the ticked boxes; a long label breaks into two even lines */
+#w-docs:not([data-state="none"]) .ft-ring__bar{stroke:var(--ft-green)}
+#w-docs .ft-chk{text-wrap:balance}
+#fit .ft-fit>div:first-child{container-type:inline-size}
+#fit .ft-tiles{grid-template-columns:minmax(0,1fr)}
+#fit .ft-tiles>li:last-child:nth-child(odd){grid-column:auto}
+/* three across only where each tile is wide enough for its title on one line; otherwise three rows */
+@container (min-width:600px){
+  #fit .ft-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #fit .ft-tile{grid-template-columns:minmax(0,1fr);align-content:start;align-items:start;gap:10px;padding:16px}
+}
+@media (min-width:64em){#fit .ft-fit{gap:var(--ft-s-7)}}
+
+/* ---------- myth or fact: one calm surface, lighter outlines ---------- */
+#truth .tr-head{gap:16px 24px}
+#truth .tr-cards{margin-top:var(--ft-s-5);gap:var(--ft-s-3)}
+#truth .tr-face{padding:20px}
+/* both faces share one grid cell: a card grows with its longer side, at any width, so an answer can never be cut off */
+html.js #truth .tr-card__in{display:grid}
+html.js #truth .tr-face{position:relative;inset:auto;grid-area:1/1}
+#truth .tr-face--front{box-shadow:inset 0 0 0 1px var(--ft-line),0 16px 32px -28px rgba(11,12,61,.3)}
+#truth .tr-face--back,#truth .tr-face--back[data-v="fact"]{background:var(--ft-oasis-tint);box-shadow:inset 0 0 0 1px rgba(0,163,91,.2)}
+#truth .tr-claim{font-size:1.125rem;line-height:1.35}
+#truth .tr-btns button{border-width:1.5px}
+/* "Fact" badge: dark text on the green, like the primary button (white on this green was under 4.5 to 1) */
+#truth .tr-face--back[data-v="fact"] .tr-verdict b{color:var(--ft-ink)}
+#truth .tr-answer{font-size:.9375rem}
+#truth .tr-again{min-height:44px}
+#truth .tr-result{margin-top:var(--ft-s-4)}
+#truth .tr-fine{margin-top:var(--ft-s-3)}
+/* phones: the six cards become one swipeable row (same pattern as "Keep reading"), so the section is one screen tall */
+@media (max-width:639.98px){
+  html.js #truth .tr-cards{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--ft-gutter);margin-inline:calc(-1*var(--ft-gutter));padding:4px var(--ft-gutter) 26px;scrollbar-width:none}
+  html.js #truth .tr-cards::-webkit-scrollbar{display:none}
+  html.js #truth .tr-card{flex:0 0 86%;scroll-snap-align:start}
+  #truth .tr-result{margin-top:4px}
+}
+
+/* ---------- mid band: same band, softer watermark, more air ---------- */
+#mid .ft-mid__in{padding-block:clamp(40px,6vw,64px)}
+#mid .ft-mid__mark{opacity:.06;width:132px;animation:none}
+#mid h2+p{margin-top:8px;font-size:var(--ft-fs-lead);font-weight:300;line-height:1.45}
+#mid .ft-req{margin-top:12px}
+@media (min-width:48em){#mid .ft-mid__mark{width:168px;right:26%}}
+
+@media print{
+  html.js #truth .tr-cards{display:grid;overflow:visible;margin-inline:0;padding:0}
+  /* paper: each claim, then its answer under it (on screen the two faces share one cell) */
+  html.js #truth .tr-card__in{display:block}
+  html.js #truth .tr-face{position:static;grid-area:auto}
+}

@@ -1,0 +1,59 @@
+/* film.css · LoanBud SBA FastTrack + Boost · model v2
+ * The hero is a looping film. From 1100 px up it plays BEHIND the copy (copy on the left under a white scrim, the
+ * film's action in the right half). Below that it is an uncropped 4:3 band above the copy, cut from the same film
+ * with larger type. Without scripts, with motion paused or with reduced motion the poster (frame 0) shows. */
+
+.ft-hero--film{padding-block:0 32px}
+.ft-hero__stage{position:relative;isolation:isolate;overflow:hidden;background:var(--ft-white)}
+/* the poster is frame 0 of the film, painted as the stage background and picked by the same media query as the
+   layout: one download per device, no swap when the script starts, and it also serves no-script and reduced motion */
+.ft-film{position:relative;aspect-ratio:4/3;max-width:760px;margin-inline:auto;background:#EFEBE4 url(img/hero-film-poster-mobile.jpg) center/cover no-repeat}
+.ft-film__v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:transparent}
+.ft-film__scrim{display:none}
+.ft-hero--film .ft-hero__grid{display:block;padding-block:24px 8px}
+.ft-hero__below{padding-top:8px}
+.ft-hero__below .ft-self{margin-top:var(--ft-s-2,8px);margin-bottom:var(--ft-s-3)}
+.ft-film__cap{margin-top:10px;font-size:var(--ft-fs-legal);color:var(--ft-muted)}
+/* the three numbers never break in the middle: a small lead-in line over the figure on phones, one line from 640 px up */
+.ft-hero--film .ft-stat__v{white-space:nowrap}
+@media (max-width:639.98px){
+  .ft-hero--film .ft-stat__pre{display:block;font:500 .75rem/1.2 var(--ft-font-display);color:var(--ft-muted);margin-bottom:2px}
+  .ft-hero--film .ft-stat__n{font-size:clamp(1.0625rem,5vw,1.3125rem);white-space:nowrap}
+}
+@media (min-width:640px){.ft-hero--film .ft-stat__n{font-size:clamp(1.125rem,2.7vw,2.5rem);white-space:nowrap}}
+
+/* the spinning brand emblem: top right corner of the film. The empty figure only tells the 3D scene where the
+   emblem sits (its top right corner) and how large it is (26% of the figure's width). */
+.ft-emblem-stage{position:absolute;right:0;top:0;width:210px;height:150px;pointer-events:none;z-index:2}
+.ft-emblem-box{position:absolute;margin:0;right:50px;top:44px;width:292px;height:60px}
+.ft-emblem-stage canvas.ft-3d-hero{left:0;top:0;width:100%;height:100%}
+@media (min-width:640px) and (max-width:1099.98px){
+  .ft-film{border-radius:0 0 var(--ft-r-card) var(--ft-r-card);overflow:hidden}
+  .ft-emblem-stage{right:calc(50% - 380px)}
+}
+@media (max-width:759.98px){.ft-emblem-stage{right:0}}
+
+@media (min-width:1100px){
+  .ft-hero--film{padding-block:0 40px}
+  .ft-hero__stage{background:#F4F1EC}
+  .ft-hero--film .ft-hero__stage>.ft-wrap{position:relative}
+  .ft-film{position:absolute;inset:0;aspect-ratio:auto;max-width:none;z-index:-1;background:#EFEBE4 url(img/hero-film-poster.jpg) 100% 34%/cover no-repeat}
+  /* anchored to the right edge: only the scrimmed left side can ever be cropped, never the film's overlays */
+  .ft-film__v{object-position:100% 34%}
+  .ft-film__scrim{display:block;position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(90deg,#fff 0%,#fff 32%,rgba(255,255,255,.97) 42%,rgba(255,255,255,.7) 46.5%,rgba(255,255,255,.2) 51.5%,rgba(255,255,255,0) 55.5%)}
+  .ft-hero--film .ft-hero__grid{display:flex;align-items:center;min-height:clamp(520px,calc(100svh - 300px),50vw);padding-block:40px}
+  .ft-hero--film .ft-hero__copy{max-width:min(520px,41vw)}
+  .ft-hero--film .ft-lead{max-width:30rem}
+  .ft-emblem-stage{width:min(46vw,900px);height:min(22vw,420px)}
+  .ft-emblem-box{right:7.8vw;top:5.1vw;width:34.7vw;height:8vw}
+  .ft-hero__below{padding-top:0}
+  .ft-film__cap{margin-top:8px}
+}
+@media (min-width:1921px){
+  .ft-hero__stage{max-width:1920px;margin-inline:auto}
+  .ft-emblem-stage{width:900px;height:420px}
+  .ft-emblem-box{right:150px;top:98px;width:666px;height:150px}
+}
+
+@media print{.ft-film__v{display:none}.ft-film{aspect-ratio:16/9;position:relative;max-width:none;background:url(img/hero-film-poster.jpg) center/cover no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}}

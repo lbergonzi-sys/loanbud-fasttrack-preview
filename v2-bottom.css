@@ -1,0 +1,138 @@
+/* v2-bottom.css · model v2 refinements for #bench, #trust, #read, #close, footer
+ * Loaded last and unlayered, so it wins over the page's own layers and over x3d-plus.css and trust.css.
+ * Two jobs:
+ *   1. light copy blocks for the bottom half (one idea per line, short notes, answer-first FAQ);
+ *   2. the calm rules for decorative motion (quieter, one at a time). The script side lives in x3d-plus.js
+ *      (the arbiter window.__ftCalm, strand, globe, closing light pass), trust.js (route cloud), x3d.js and fx.js.
+ * No new colours and no new motifs: only the page's own tokens. Nothing is hidden or removed here. */
+
+/* ---------- 1 · small shared pieces ---------- */
+.v2-note{margin-top:6px;max-width:44em;font-size:var(--ft-fs-small);line-height:1.45;color:var(--ft-muted)}
+.v2-readline{margin-top:var(--ft-s-2);color:var(--ft-text)}
+/* no lonely last word on a phone (ignored where text-wrap:pretty is not supported) */
+#bench .ft-intro,#read .ft-intro,.v2-note,.ft-ans,.ft-ans-more,.tr-route__lede,.v2-trust__sub,.ft-proof p,.v2-does__list span,.ft-cmp-close{text-wrap:pretty}
+
+/* ---------- 2 · bench: one line per tool, then the tool ---------- */
+#bench .ft-tabpanel>h3+.ft-intro{margin-top:6px}
+#next>.ft-intro+.ft-pick{margin-top:var(--ft-s-3)}
+#compare .ft-cmp-close{max-width:44em;text-wrap:balance}
+
+/* phones: the four tools sit in two equal columns, like the four tabs of the section above */
+@media (max-width:47.98em){
+  html.js #bench .ft-tabs__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+}
+
+/* sliders (payment estimator, and the timing scrub in "How it works"): a light track, a green fill and a green thumb.
+   The browser default drew the empty part of the track almost black. --ft-p (0 to 1) is set by ft.js. */
+#w-pay input[type="range"],#w-time input[type="range"]{-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+#w-pay input[type="range"]::-webkit-slider-runnable-track,#w-time input[type="range"]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(var(--ft-green),var(--ft-green)) 0 0/calc(var(--ft-p,0)*100%) 100% no-repeat var(--ft-line)}
+#w-pay input[type="range"]::-webkit-slider-thumb,#w-time input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin-top:-8px;border:3px solid var(--ft-white);border-radius:50%;background:var(--ft-green);box-shadow:0 2px 6px rgba(11,12,61,.3)}
+#w-pay input[type="range"]::-moz-range-track,#w-time input[type="range"]::-moz-range-track{height:6px;border-radius:3px;background:var(--ft-line)}
+#w-pay input[type="range"]::-moz-range-progress,#w-time input[type="range"]::-moz-range-progress{height:6px;border-radius:3px;background:var(--ft-green)}
+#w-pay input[type="range"]::-moz-range-thumb,#w-time input[type="range"]::-moz-range-thumb{box-sizing:border-box;width:22px;height:22px;border:3px solid var(--ft-white);border-radius:50%;background:var(--ft-green);box-shadow:0 2px 6px rgba(11,12,61,.3)}
+
+/* range finder: one control instead of two bars. The slider now lies, unseen, on the program lane itself:
+   drag the marker or tap the lane and the marker follows. It is still the real control for the keyboard and for
+   screen readers. Its unseen thumb is a 44px touch target that sits exactly on the marker: the slider is 22px
+   wider than the lane on each side, so the middle of the thumb travels from one end of the lane to the other
+   (phones only start a drag on the thumb itself). */
+#ft-range-slider{-webkit-appearance:none;appearance:none;position:relative;top:14px;z-index:2;display:block;width:calc(100% + 44px);height:44px;margin:0 -22px -44px;background:transparent;opacity:0;cursor:pointer}
+#ft-range-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:44px;height:44px}
+#ft-range-slider::-moz-range-thumb{box-sizing:border-box;width:44px;height:44px;border:0}
+#ft-range-slider:focus-visible+.ft-lane-wrap .ft-lane__marker{outline:2px solid var(--ft-ink);outline-offset:3px}
+#ft-range-slider:active+.ft-lane-wrap .ft-lane__marker{transition-duration:80ms}
+#w-range .ft-lane::before,#w-range .ft-lane__zone{top:18px;height:14px;border-radius:7px}
+#w-range .ft-lane__marker{top:11px}
+@media (min-width:64em){
+  /* the 3D bar stands on a base line, between two marks for the ends of the program range, in a smaller panel */
+  #range .ft-bench--aside{grid-template-columns:minmax(0,1fr) 220px}
+  #range .ft-bench__aside{position:relative;place-items:end center;min-height:0;padding:30px 0 40px}
+  #range .ft-bench__aside::after{content:"";position:absolute;left:24px;right:24px;bottom:39px;border-top:2px solid var(--ft-lake);opacity:.4}
+  #range .ft-bar3d{z-index:0;margin:0 0 0 30px}
+  #range .ft-bar3d::before,#range .ft-bar3d::after{position:absolute;z-index:-1;left:-76px;width:172px;padding-top:4px;border-top:1px dashed rgba(5,63,79,.4);font:600 .6875rem/1 var(--ft-font-display);color:var(--ft-lake)}
+  #range .ft-bar3d::before{content:"$350,000";bottom:107.5px}
+  #range .ft-bar3d::after{content:"$100,000";bottom:20px}
+}
+
+/* compare, one option at a time (the phone view): the hidden option gives its room back, so the table fills the width */
+.js #ft-cmp-table:is([data-view="adv"],[data-view="sba"]) col:nth-child(3){display:none}
+.js #ft-cmp-table:is([data-view="adv"],[data-view="sba"]) col:nth-child(1){width:34%!important}
+.js #ft-cmp-table:is([data-view="adv"],[data-view="sba"]) col:nth-child(2){width:66%!important}
+/* compare table: one frame. Four matching corners, a line down both sides and under the last row */
+#ft-cmp-table{border-collapse:separate;border-spacing:0;border:0;border-radius:0;overflow:visible}
+#ft-cmp-table tbody th{border-left:1px solid var(--ft-line)}
+#ft-cmp-table tbody td:last-child,#ft-cmp-table[data-view="adv"] tbody td[data-col="adv"]{border-right:1px solid var(--ft-line)}
+#ft-cmp-table thead th:first-child{border-top-left-radius:var(--ft-r-ui)}
+#ft-cmp-table thead th:last-child,#ft-cmp-table[data-view="adv"] thead th[data-col="adv"]{border-top-right-radius:var(--ft-r-ui)}
+#ft-cmp-table tbody tr:last-child th{border-bottom-left-radius:var(--ft-r-ui)}
+#ft-cmp-table tbody tr:last-child td:last-child,#ft-cmp-table[data-view="adv"] tbody tr:last-child td[data-col="adv"]{border-bottom-right-radius:var(--ft-r-ui)}
+
+/* ---------- 3 · trust: the rhythm line, three proofs, what your specialist does ---------- */
+.ft-trust .v2-rhythm{display:flex;flex-wrap:wrap;gap:2px 14px;max-width:none;margin-top:10px;font:500 var(--ft-fs-lead)/1.3 var(--ft-font-display);color:var(--ft-white)}
+.ft-trust .v2-rhythm span{white-space:nowrap}
+/* a short proof next to a longer one keeps its line under its heading */
+.ft-proof{align-content:start}
+.ft-trust .v2-trust__sub{margin-top:10px;max-width:34em;font-size:.9375rem;line-height:1.5;color:rgba(255,255,255,.82)}
+.v2-does{margin-top:var(--ft-s-5);padding-top:var(--ft-s-4);border-top:1px solid rgba(137,205,173,.22)}
+.ft-trust .v2-does__t{font:600 .8125rem/1.2 var(--ft-font-display);letter-spacing:.08em;text-transform:uppercase;color:var(--ft-oasis)}
+.v2-does__list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px 28px}
+.v2-does__list li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;color:var(--ft-white);font-size:.9375rem;line-height:1.4}
+.v2-does__list .icon{margin-top:1px;color:var(--ft-oasis)}
+@media (min-width:40em){.v2-does__list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:64em){.v2-does__list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* tablets: the three proofs sit in one row of three (they used to break two and one) */
+@media (min-width:48em) and (max-width:63.98em){
+  #trust .ft-proofs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #trust .ft-proofs>li:last-child:nth-child(odd){grid-column:auto}
+  #trust .ft-proof{display:block}
+  #trust .ft-proof .ft-ico{margin-bottom:12px}
+}
+/* the closing statement of the band holds one sentence now: it uses the full width instead of half */
+#trust .ft-talk{grid-template-columns:minmax(0,1fr)}
+
+/* ---------- 4 · keep reading and FAQ: the answer first, the pointer on its own quiet line ---------- */
+/* wide screens: two fixed columns of five questions. Opening an answer only moves the questions under it, in its
+   own column (the automatic columns used to re-balance, so a question could jump to the other side) */
+.v2-faq-col{min-width:0}
+@media (min-width:64em){
+  #faq .ft-faq-list{display:grid;column-count:auto;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--ft-s-6);align-items:start}
+}
+.ft-faq .ft-ans{max-width:40em;line-height:1.55}
+.ft-ans strong{font-weight:600;color:var(--ft-ink)}
+.ft-ans-more{margin-top:-6px;padding-bottom:16px;max-width:40em;font-size:.875rem;line-height:1.45;color:var(--ft-text)}
+.ft-ans-more a{color:var(--ft-lake);font-weight:600}
+
+/* questionnaire dialog (style only, its text and fields are untouched): the photo keeps the florist whole and
+   leaves her colleague out of the crop (a slice of his shoulder used to show at the right edge) */
+.ft-funnel__art img{object-position:23% 50%}
+
+/* ---------- 5 · close: the echo of the hero, one beat per line ---------- */
+.ft-close .v2-beats{margin-top:12px;font-size:var(--ft-fs-lead);line-height:1.45}
+.ft-close .v2-beats span{display:block}
+.ft-close .v2-beats .v2-beats__last{margin-top:8px;font-weight:600}
+/* the old 16:9 crop cut the standing adviser at the forehead: at 3:2 every face sits fully inside the frame,
+   with the signing hand still in view (the clip uses the same crop variables, so photo and clip stay matched) */
+.ft-close .ph{--ar:3/2}
+.ft-close .ph__img{--cx:0;--cy:.1;--cw:1;--ch:.8}
+
+/* ---------- 6 · calm motion ---------- */
+/* the decorative canvases stay, quieter */
+.xp-strand{opacity:.6}
+.xp-globe{opacity:.6}
+
+/* keep reading cards: no tilt and no glare any more; one gentle lift on hover or keyboard focus */
+.xp-on .ft-card{transform:translateY(var(--ty,0));transition:transform 320ms var(--ft-ease-out),box-shadow 320ms var(--ft-ease-out);will-change:auto}
+.xp-on .ft-card:hover,.xp-on .ft-card:focus-visible{--ty:-3px;box-shadow:var(--ft-shadow-float)}
+.xp-on.motion-paused .ft-card:hover,.xp-on.motion-paused .ft-card:focus-visible{--ty:0}
+
+/* closing band: one soft, slow light pass each time the band holds the floor (x3d-plus.js sets .xp-live).
+   It used to sweep every 9 seconds for ever; now it passes once, at about half the strength. */
+.xp-on .ft-close::before{background-image:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.13) 45%,transparent 60%)}
+.xp-on:not(.motion-paused) .ft-close::before{animation:none}
+.xp-on:not(.motion-paused):not(.is-locked) .ft-close.xp-live::before{animation:v2-sweep 6s ease-in-out .8s 1 both}
+@keyframes v2-sweep{from{background-position:-120% 0}to{background-position:220% 0}}
+
+@media (prefers-reduced-motion:reduce){
+  .xp-on .ft-card,.xp-on .ft-card:hover,.xp-on .ft-card:focus-visible{transform:none;transition:none}
+  .xp-on:not(.motion-paused):not(.is-locked) .ft-close.xp-live::before{animation:none}
+}

@@ -1,0 +1,25 @@
+/* x3d-plus.css · LoanBud SBA FastTrack + Boost · extra depth layer (round 2)
+ * Active only under html.xp-on (set by x3d-plus.js). Loops stop under html.motion-paused and reduced motion. */
+
+/* hero stats: a rotating strand of lender nodes along the top rule */
+.xp-strand-wrap{position:relative;height:0}
+.xp-strand{position:absolute;left:0;top:-24px;width:100%;height:48px;pointer-events:none}
+
+/* trust (dark): lender-network globe behind the emblem tile */
+.xp-on .ft-trust__top{position:relative}
+.xp-globe{position:absolute;pointer-events:none;z-index:0;max-width:none}
+.xp-on .ft-trust__tile{position:relative;z-index:1}
+
+/* keep reading: cards lift in depth with a moving glare */
+.xp-on .ft-card{position:relative;transform:perspective(900px) rotateX(calc(var(--rx,0)*1deg)) rotateY(calc(var(--ry,0)*1deg)) translateY(var(--ty,0));transition:box-shadow 300ms ease,transform 120ms linear;will-change:transform}
+.xp-on .ft-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--go,0);transition:opacity 300ms ease;background:radial-gradient(360px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.55),transparent 60%);mix-blend-mode:soft-light}
+.xp-on .ft-card.xp-hot{--ty:-4px;box-shadow:0 26px 44px -26px rgba(11,12,61,.45)}
+
+/* closing green band: a slow light sweep */
+.xp-on .ft-close{position:relative;isolation:isolate}
+.xp-on .ft-close::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%) -120% 0/60% 100% no-repeat}
+.xp-on:not(.motion-paused) .ft-close::before{animation:xp-sweep 9s ease-in-out 1.5s infinite}
+@keyframes xp-sweep{0%,60%{background-position:-120% 0}100%{background-position:220% 0}}
+
+@media (prefers-reduced-motion:reduce){.xp-on .ft-close::before{animation:none}.xp-on .ft-card{transform:none}}
+@media print{.xp-strand,.xp-globe{display:none!important}}
