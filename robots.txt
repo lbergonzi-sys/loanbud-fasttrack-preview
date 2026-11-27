@@ -1,2 +1,13 @@
+User-agent: facebookexternalhit
+User-agent: Twitterbot
+User-agent: Slackbot
+User-agent: Slackbot-LinkExpanding
+User-agent: LinkedInBot
+User-agent: WhatsApp
+User-agent: TelegramBot
+User-agent: Discordbot
+User-agent: SkypeUriPreview
+Allow: /
+
 User-agent: *
 Disallow: /

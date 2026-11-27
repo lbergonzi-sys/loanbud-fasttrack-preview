@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SBA FastTrack® with Boost®: Up to $350K | LoanBud</title>
 <meta name="description" content="SBA financing from LoanBud: $100,000 to $350,000 for working capital or eligible debt refinance, terms up to 10 years. Subject to lender review.">
-<link rel="canonical" href="https://loanbud.com/lp/sba-fasttrack-by-loanbud/"><!-- TODO confirm final URL; UTM and click-id variants canonicalize here -->
-<meta name="robots" content="noindex"><!-- TODO: replace with "index,follow,max-image-preview:large" at launch -->
+<link rel="canonical" href="https://loanbud.com/lp/sba-fasttrack-by-loanbud/">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LoanBud">
@@ -1305,6 +1305,7 @@ input[type="range"]{width:100%;min-height:44px;accent-color:var(--ft-green)}
   <div class="ft-dlg__body">
     <div class="ft-funnel__art" aria-hidden="true"><img src="img/florists-laughing-800.webp" width="800" height="436" alt="" loading="lazy" decoding="async"></div>
     <div class="ft-funnel__main">
+      <p data-preview-note role="note" style="margin:0 0 14px;padding:10px 12px;border-radius:10px;background:#FFF6DB;color:#4A3A00;font:600 .8125rem/1.45 var(--ft-font-body,system-ui,sans-serif)">Preview only: this form is not connected yet. Nothing you enter is sent or stored, and no one will call.</p>
             <form id="ft-form" action="#" method="post" novalidate>
         <ol class="ft-prog" id="ft-prog" aria-label="Progress, 4 steps"><li aria-current="step"></li><li></li><li></li><li></li></ol>
         <p class="ft-stepl" id="ft-stepl" style="margin-top:12px">Step 1 of 4</p>
@@ -1806,7 +1807,7 @@ form.addEventListener('focusout', e => { const n = e.target.name; if (['first_na
 
 /* Single place the lead leaves the page. */
 async function submitLead(payload) {
-  // TODO(HubSpot): POST payload to the HubSpot Forms API for the portal and form GUID supplied by Freddy;
+  // TODO(HubSpot): POST payload to the HubSpot Forms API for the portal and form GUID supplied by LoanBud;
   // keep hidden fields mapped to contact properties; set the lead status from fit.
   // This static build sends nothing, so the result screen never claims a delivery.
   if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) console.info('[ft] lead payload (not sent, demo)', payload);
