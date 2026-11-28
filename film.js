@@ -4,7 +4,7 @@
  *   - from 1100 px up the 16:9 film plays behind the copy (720p or 1080p by screen size); below that the 4:3 cut
  *     of the same film, laid out again with larger type, plays as a band above the copy
  *   - plays only while the hero is on screen and the tab is visible
- *   - stops with the page's pause control (html.motion-paused), open dialogs (html.is-locked), reduced motion and Save-Data */
+ *   - stops with the page's pause control (ft_motion=paused), open dialogs (html.is-locked) and Save-Data; it keeps playing under reduced motion */
 
 export function initFilm() {
   const doc = document, win = window, html = doc.documentElement;
@@ -18,7 +18,10 @@ export function initFilm() {
   const posterWide = v.dataset.posterWide || v.getAttribute('poster');
   let inView = false, wanted = '', failed = false;
 
-  const allowed = () => !saveData && !RM.matches && !html.classList.contains('motion-paused');
+  // The film is the hero itself, so the OS "reduce motion" setting (Windows "Animation effects: off" turns it on) does not
+  // stop it; only the visitor's own pause click (stored as ft_motion=paused) and Save-Data do.
+  const userPaused = () => { try { return win.sessionStorage.getItem('ft_motion') === 'paused'; } catch { return false; } };
+  const allowed = () => !saveData && !userPaused();
   const running = () => allowed() && inView && !doc.hidden && !html.classList.contains('is-locked');
   const pick = () => {
     if (narrow.matches) return v.dataset.srcNarrow || v.dataset.srcWide;
