@@ -44,6 +44,12 @@ export function initFilm() {
     if (p && p.catch) p.catch(() => { /* autoplay refused: the poster stays */ });
   }
   v.addEventListener('error', () => { failed = true; v.removeAttribute('src'); try { v.load(); } catch { /* ignore */ } });
+  // Infinite loop: the loop attribute does it in most browsers; this restarts the film where a browser ignores it.
+  v.loop = true;
+  v.addEventListener('ended', () => {
+    try { v.currentTime = 0; } catch { /* ignore */ }
+    if (running()) { const p = v.play(); if (p && p.catch) p.catch(() => { /* autoplay refused: the poster stays */ }); }
+  });
 
   setPoster();
   const start = () => {
