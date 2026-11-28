@@ -1895,8 +1895,9 @@ requestAnimationFrame(() => requestAnimationFrame(() => idle(async () => {
   import('./x3d-plus.js').then(m => m.initPlus()).catch(() => {});
   // Trust and authority widgets: myth-or-fact cards and the specialist route explainer.
   import('./trust.js').then(m => m.initTrust()).catch(() => {});
-  // v2 hero film: picks the source for the viewport, plays only while visible and while motion is on.
-  import('./film.js').then(m => m.initFilm()).catch(() => {});
+  // v2 hero film: picks the source for the viewport, plays only while visible and until the visitor pauses it.
+  // ?v= forces browsers that cached the earlier film.js to fetch the current one; bump it on every film.js change.
+  import('./film.js?v=3').then(m => m.initFilm()).catch(() => {});
   clearTimeout(pendingOff);
   html.classList.remove('fx-pending');
 })));
