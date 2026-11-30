@@ -1,4 +1,4 @@
-/* trust.js · LoanBud SBA FastTrack + Boost · trust and authority widgets
+/* trust.js · LoanBud SBA FastTrack · trust and authority widgets
  *   1. Myth or fact: six two-sided cards. The reader makes a call, the card turns to the answer, a score keeps count.
  *   2. Specialist route: the reader picks three traits, then a file travels to one specialist, across a network of
  *      lender nodes and on to lender review. Purely illustrative: no eligibility check, no match, no lender count.
@@ -22,7 +22,7 @@ export function initTrust() {
     const cards = $$('#truth .tr-card');
     if (!cards.length) return;
     const score = $('#tr-score'), meter = $('#truth .tr-meter i'), result = $('#tr-result'), resultT = $('#tr-result-t');
-    const state = new Map();
+    const state = new Map(), N = cards.length;
     const setFace = (card, flipped) => {
       const front = $('.tr-face--front', card), back = $('.tr-face--back', card);
       card.classList.toggle('is-flipped', flipped);
@@ -31,12 +31,12 @@ export function initTrust() {
     };
     const update = () => {
       const n = state.size, right = [...state.values()].filter(Boolean).length;
-      score.textContent = `${n} of 6 answered${n ? `, ${right} called right` : ''}`;
-      meter.style.setProperty('--p', (n / 6 * 100).toFixed(1) + '%');
-      if (n === 6) {
+      score.textContent = `${n} of ${N} answered${n ? `, ${right} called right` : ''}`;
+      meter.style.setProperty('--p', (n / N * 100).toFixed(1) + '%');
+      if (n === N) {
         result.hidden = false;
-        resultT.textContent = right === 6 ? 'Six for six. You already know how this works.'
-          : `You called ${right} of 6. A specialist can walk you through the rest.`;
+        resultT.textContent = right === N ? (N === 6 ? 'Six for six. You already know how this works.' : 'You called them all. You already know how this works.')
+          : `You called ${right} of ${N}. A specialist can walk you through the rest.`;
       }
     };
     cards.forEach((card, i) => {
@@ -71,7 +71,7 @@ export function initTrust() {
        (window.__ftCalm, set by x3d-plus.js: one decorative motion on screen at a time). A path the reader asks for
        always plays. Everything rests under reduced motion, the pause control, an open dialog and a hidden tab. */
     const SPIN = .06;                                   // radians per second: about one turn in 105 s
-    const locked = () => html.classList.contains('is-locked');
+    const locked = () => html.classList.contains('is-locked') && !box.closest('dialog[open]');
     const floor = () => { const k = win.__ftCalm; return !k || k.owns('route'); };
     const pick = { age: '2', use: 'wc', amt: '200' };
 

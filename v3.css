@@ -1,0 +1,105 @@
+/* v3.css - second pass after the 24 Nov 2026 review (Mark, Andrea, Freddy). Loaded after every other sheet.
+   Rules: one CTA colour (green) everywhere; scenario cards in the owner's own words; lean sections. */
+
+/* one button colour, on every background */
+.ft-mid .btn--primary,.ft-trust .btn--primary,.ft-on-lake .btn--primary,.ft-close .btn--primary{background:var(--ft-green);color:var(--ft-ink);box-shadow:0 10px 24px -12px rgba(0,163,91,.7)}
+.ft-mid .btn--primary:hover,.ft-trust .btn--primary:hover,.ft-on-lake .btn--primary:hover{background:var(--ft-green-hover)}
+
+/* paired CTAs: Apply Now + Schedule a consultation */
+.v3-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.v3-cta .btn{flex:0 1 auto}
+.ft-mid .v3-cta .btn--ghost{border-color:#fff;color:#fff}
+.ft-mid .v3-cta .btn--ghost:hover{background:rgba(255,255,255,.12)}
+.btn .icon{width:18px;height:18px;flex:none}
+.ft-hdr__book{display:none}
+@media (min-width:64em){.ft-hdr__book{display:inline-flex;min-height:44px;padding:8px 18px;font-size:.9375rem}}
+@media (max-width:30em){.v3-cta{display:grid;grid-template-columns:1fr}.v3-cta .btn{width:100%}}
+.ft-hero .ft-req{margin-top:12px;max-width:34rem}
+.v3-close__p{font:500 var(--ft-fs-lead)/1.4 var(--ft-font-display);color:var(--ft-ink);margin:12px 0 20px;max-width:30rem}
+
+/* use-of-funds cards (what the ads promise, in the owner's words) */
+.v3-needs{padding-block:clamp(32px,5vw,56px)}
+.v3-head{max-width:40rem;margin-bottom:20px}
+.v3-head .ft-intro{margin-top:6px}
+.v3-needs__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.v3-need{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--ft-line);border-radius:var(--ft-r-card);overflow:hidden;text-decoration:none;color:inherit;transition:transform var(--ft-dur-2) var(--ft-ease-out),box-shadow var(--ft-dur-2) var(--ft-ease-out),border-color var(--ft-dur-2)}
+.v3-need:hover{transform:translateY(-4px);box-shadow:var(--ft-shadow-float);border-color:var(--ft-oasis)}
+.v3-need:focus-visible{outline:3px solid var(--ft-green);outline-offset:3px}
+.v3-need__ph{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--ft-oasis-tint)}
+.v3-need__ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ft-ease-out)}
+.v3-need:hover .v3-need__ph img{transform:scale(1.05)}
+.v3-need__body{display:grid;gap:4px;padding:16px 18px 18px}
+.v3-need__t{font:600 1.1875rem/1.2 var(--ft-font-display);color:var(--ft-ink)}
+.v3-need__p{font-size:.9375rem;color:var(--ft-text)}
+.v3-need__go{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font:600 .9375rem/1 var(--ft-font-display);color:var(--ft-green-ink,#007A44)}
+.v3-need__go .icon{width:16px;height:16px;transition:transform var(--ft-dur-2)}
+.v3-need:hover .v3-need__go .icon{transform:translateX(4px)}
+@media (max-width:63.99em){.v3-needs__row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:39.99em){
+  .v3-needs__row{display:flex;overflow-x:auto;gap:12px;margin-inline:calc(var(--ft-gutter) * -1);padding:4px var(--ft-gutter) 12px;scroll-snap-type:x mandatory;scroll-padding-inline:var(--ft-gutter);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .v3-needs__row::-webkit-scrollbar{display:none}
+  .v3-needs__row>li{flex:0 0 74%;scroll-snap-align:start}
+}
+
+/* estimator section, now a single tool */
+.v3-bench .ft-tabpanel{display:block}
+.v3-bench .ft-bench__head{margin-bottom:8px}
+
+/* 3-step strip (TikTok page) */
+.v3-steps{padding-block:clamp(28px,4vw,48px);background:var(--ft-panel)}
+.v3-steps__t{margin-bottom:16px}
+.v3-steps__row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.v3-steps__row li{display:grid;gap:2px;background:#fff;border-radius:var(--ft-r-tile);padding:16px;border:1px solid var(--ft-line)}
+.v3-steps__row b{font:600 1.0625rem/1.25 var(--ft-font-display);color:var(--ft-ink)}
+.v3-steps__row span:not(.v3-steps__n){font-size:.875rem;color:var(--ft-muted)}
+.v3-steps__n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ft-green);color:#fff;font:700 .9375rem/1 var(--ft-font-display);margin-bottom:6px}
+.v3-steps__fine{margin-top:12px;font-size:.8125rem;color:var(--ft-muted)}
+@media (max-width:39.99em){.v3-steps__row{grid-template-columns:1fr}.v3-steps__row li{grid-template-columns:32px 1fr;column-gap:12px;align-items:center}.v3-steps__n{grid-row:span 2;margin:0}}
+
+/* booking pop-up */
+.v3-book{display:grid;gap:14px}
+.v3-book__frame iframe{width:100%;min-height:620px;border:0;border-radius:var(--ft-r-ui);background:#fff}
+.v3-book__fb{padding:14px 16px;border-radius:var(--ft-r-ui);background:var(--ft-oasis-tint);color:var(--ft-ink)}
+.v3-book__fb[hidden]{display:none}
+
+/* ------------------------------------------------------------ TikTok variant: graphic-forward, text-light */
+.ft-tt h1{font-size:clamp(2.5rem,1.2rem + 5.2vw,4.5rem);line-height:1.02;letter-spacing:-.02em}
+.ft-tt .ft-hero .ft-lead{font-size:clamp(1.0625rem,1rem + .3vw,1.25rem)}
+.ft-tt .ft-kicker{display:inline-block;background:var(--ft-citron);color:var(--ft-ink);padding:6px 12px;border-radius:999px;font-weight:700}
+.ft-tt .ft-accent{color:var(--ft-green)}
+.ft-tt .v3-needs{background:var(--ft-ink);color:#fff}
+.ft-tt .v3-needs h2,.ft-tt .v3-needs .ft-intro{color:#fff}
+.ft-tt .v3-needs__row{gap:14px}
+.ft-tt .v3-need{position:relative;border:0;border-radius:28px;background:#000;aspect-ratio:4/5}
+.ft-tt .v3-need__ph{position:absolute;inset:0;aspect-ratio:auto}
+.ft-tt .v3-need__ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,61,0) 35%,rgba(11,12,61,.88) 100%)}
+.ft-tt .v3-need__body{position:absolute;inset:auto 0 0 0;padding:18px 20px 20px;z-index:1}
+.ft-tt .v3-need__t{color:#fff;font-size:1.375rem}
+.ft-tt .v3-need__p{color:#E8ECEF;font-size:.9375rem}
+.ft-tt .v3-need__go{color:var(--ft-citron)}
+@media (max-width:39.99em){.ft-tt .v3-needs__row>li{flex-basis:70%}}
+.ft-tt .v3-bench .ft-bench__head h2{font-size:clamp(1.75rem,1.3rem + 2vw,2.75rem)}
+.ft-tt .ft-bench__head .ft-intro{display:none}
+
+/* TikTok page: keep the estimator tight */
+.ft-tt .ft-assume{display:none}
+@media (max-width:47.99em){.ft-tt .ft-coins-wrap{display:none}}
+
+/* less scroll on small screens */
+.v3-routebtn{margin:20px 0 4px}
+.ft-dlg--route .tr-route{margin:0}
+@media (max-width:47.99em){
+  .ft-coins-wrap{display:none}
+  .ft-howfig{display:none}
+}
+.ft-dlg--route .ft-dlg__body.ft-trust{padding:16px;border-radius:0 0 var(--ft-r-card) var(--ft-r-card)}
+@media (max-width:47.99em){
+  .ft-trust__tile,.ft-trust__top img[alt="LoanBud"]{display:none}
+  .ft-trust .ft-sec,.ft-trust{padding-block:28px}
+}
+.ft-trust .btn--ghost{border-color:#fff;color:#fff}
+.ft-trust .btn--ghost:hover{background:rgba(255,255,255,.12)}
+.v3-routebtn{text-align:left}
+.ft-close{background:var(--ft-oasis-tint)}
+.ft-close .v3-cta .btn--ghost{background:#fff}
+@media (min-width:40em){.ft-tt .tr-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}

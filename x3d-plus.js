@@ -1,4 +1,4 @@
-/* x3d-plus.js · LoanBud SBA FastTrack + Boost · extra depth layer (round 2, calmed for model v2)
+/* x3d-plus.js · LoanBud SBA FastTrack · extra depth layer (round 2, calmed for model v2)
  * Adds on top of the page's own fx.js / x3d.js, never replacing them:
  *   - a slow strand of lender nodes along the hero stats rule
  *   - a slow lender-network globe behind the emblem in the dark trust section

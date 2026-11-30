@@ -1,4 +1,4 @@
-/* film.js · LoanBud SBA FastTrack + Boost · model v2 hero film
+/* film.js · LoanBud SBA FastTrack · model v2 hero film
  * Decorative, muted, looping background film. It never blocks first paint: the poster is the first frame of the film,
  * the video file is requested only after the page has loaded, and only when motion is allowed.
  *   - from 1100 px up the 16:9 film plays behind the copy (720p or 1080p by screen size); below that the 4:3 cut

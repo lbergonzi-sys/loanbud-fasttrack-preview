@@ -1,4 +1,4 @@
-/* x3d.css · LoanBud · SBA FastTrack(R) with Boost(R) · depth and motion layer
+/* x3d.css · LoanBud · SBA FastTrack(R)(R) · depth and motion layer
  * Everything lives in @layer ft3d, is namespaced ft-3d-*, and is gated on html.ft-3d-on (set by x3d.js), so without
  * the script the page is unchanged. Mobile-first: no max-width media queries. Only transform and opacity animate.
  * Loops stop under html.motion-paused (the page's motion switch) and under prefers-reduced-motion.

@@ -7,7 +7,7 @@
 export const RANGE_MIN = 100000;
 export const RANGE_MAX = 350000;
 export const SLIDER_MAX = 400000;
-export const TERMS = [1, 2, 3, 5, 7, 10];
+export const TERMS = [3, 10];   // SBA FastTrack is a fixed 10-year term; 3 years is the comparison only
 
 export function clamp(n, lo, hi) {
   n = Number(n);
@@ -297,7 +297,7 @@ export function initWidgets(root = document, opts = {}) {
         return;
       }
       if (msg && msg.textContent === 'Enter an assumed rate') msg.textContent = '';
-      if (oAssume) oAssume.textContent = 'At an assumed ' + st.rate + '% rate (your input, not a LoanBud rate).';
+      if (oAssume) oAssume.textContent = (Math.abs(st.rate - parseRate(defaults.rate)) < 1e-9 ? 'At an estimated ' + Number(st.rate).toFixed(1) + '% rate (WSJ Prime plus 3%, not a LoanBud rate).' : 'At an assumed ' + st.rate + '% rate (your input, not a LoanBud rate).');
       if (capMain) capMain.textContent = yrs(st.years) + ', monthly';
       if (capCmp) capCmp.textContent = cmp ? yrs(st.cmpYears) + ', monthly' : '';
       if (oMonthly) oMonthly.textContent = 'Estimated monthly payment: ' + fmtUSD(main.monthly);
@@ -490,7 +490,7 @@ export function initWidgets(root = document, opts = {}) {
     grp.classList.add('ft-cmpview');
     grp.setAttribute('role', 'radiogroup'); grp.setAttribute('aria-label', 'Show');
     grp.textContent = '';
-    const defs = [['both', 'Both'], ['adv', 'Faster advance'], ['sba', 'FastTrack® with Boost®']];
+    const defs = [['both', 'Both'], ['adv', 'Faster advance'], ['sba', 'FastTrack®']];
     const btns = defs.map(([v, label]) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'ft-cmpview__b'; b.dataset.ftView = v; b.textContent = label;

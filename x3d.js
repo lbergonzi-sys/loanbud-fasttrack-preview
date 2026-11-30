@@ -1,4 +1,4 @@
-/* x3d.js · LoanBud · SBA FastTrack(R) with Boost(R) · depth and motion layer
+/* x3d.js · LoanBud · SBA FastTrack(R) · depth and motion layer
  * Sits on top of fx.js (living photos) and never replaces it. Adds:
  *   - a bright WebGL hero scene, "the clear lane": a white ceramic slab with the LoanBud emblem on the photo's
  *     signature corner, an Oasis ribbon with Icon Green chevrons moving forward, Citron coins and soft motes
