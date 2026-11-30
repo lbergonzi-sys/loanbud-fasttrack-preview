@@ -1,0 +1,69 @@
+/* v4.css - TikTok page v4: the film leads, she shows up again in the body, two widgets, two CTAs. White base, LoanBud colours. */
+body.ft-v4{padding-bottom:0;background:#fff}
+.ft-v4 .ft-bar{display:none}
+.v4-wrap{max-width:1160px;margin-inline:auto;padding-inline:var(--ft-gutter)}
+.v4-hdr{padding-block:16px 4px}
+.v4-logo img{display:block}
+.v4-sec{padding-block:clamp(28px,5vw,64px)}
+
+/* hero */
+.v4-hero{padding-block:8px clamp(28px,5vw,64px)}
+.v4-hero__grid{display:grid;gap:22px;align-items:center}
+.v4-hero__copy{display:grid;gap:14px;justify-items:start}
+.v4-pill{display:inline-block;background:var(--ft-citron);color:var(--ft-ink);font:700 .8125rem/1 var(--ft-font-display);letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+.v4-hero h1{font-size:clamp(2.5rem,1.1rem + 5.6vw,4.9rem);line-height:1.02;letter-spacing:-.025em;font-weight:700;color:var(--ft-ink);text-wrap:balance}
+.v4-accent{color:var(--ft-green)}
+.v4-lead{font:500 var(--ft-fs-lead)/1.4 var(--ft-font-display);color:var(--ft-ink);max-width:30rem}
+.v4-cta{display:grid;gap:10px;justify-items:start;margin-top:4px}
+.v4-cta .btn{min-width:min(100%,260px)}
+.v4-hero .ft-req{max-width:30rem;margin:0}
+.v4-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:34rem;margin-top:8px}
+.v4-facts li{display:grid;gap:2px;padding:12px 12px 12px 14px;border-left:4px solid var(--ft-green);background:var(--ft-panel);border-radius:0 14px 14px 0}
+.v4-facts b{font:700 1rem/1.15 var(--ft-font-display);color:var(--ft-ink)}
+.v4-facts span{font-size:.75rem;line-height:1.25;color:var(--ft-muted)}
+.v4-film{position:relative;margin:0;order:-1;width:100%;max-width:560px;justify-self:center}
+.v4-film::before{content:"";position:absolute;inset:6% -4% -4% 6%;background:var(--ft-oasis);border-radius:40px;transform:rotate(3deg);z-index:0}
+.v4-film video{position:relative;z-index:1;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:32px;background:var(--ft-lake);box-shadow:0 30px 70px -30px rgba(11,12,61,.45)}
+.v4-film__btn{position:absolute;z-index:2;right:14px;bottom:44px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ft-ink);display:grid;place-items:center;box-shadow:0 6px 18px rgba(11,12,61,.3)}
+.v4-film__btn .icon{width:20px;height:20px}
+.v4-film__cap{position:relative;z-index:1;margin-top:10px;font-size:.75rem;color:var(--ft-muted)}
+@media (min-width:56em){
+  .v4-hero__grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px}
+  .v4-film{order:0;justify-self:end}
+}
+@media (max-width:30em){.v4-cta .btn{width:100%}.v4-facts b{font-size:.9375rem}}
+
+/* her, presenting the use of funds */
+.v4-uses__grid{display:grid;gap:22px;align-items:center}
+.v4-photo{margin:0;position:relative}
+.v4-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:32px;box-shadow:0 26px 60px -30px rgba(11,12,61,.4)}
+.v4-photo::before{content:"";position:absolute;inset:5% 6% -4% -4%;background:var(--ft-citron-tint);border-radius:36px;z-index:-1}
+.v4-uses__copy{display:grid;gap:16px}
+.v4-uses h2,.v4-close h2{font-size:clamp(2rem,1.2rem + 3.4vw,3.5rem);line-height:1.05;letter-spacing:-.02em;color:var(--ft-ink);text-wrap:balance}
+.v4-chips{display:flex;flex-wrap:wrap;gap:10px}
+.v4-chips li{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;background:var(--ft-oasis-tint);color:var(--ft-ink);font:600 1.0625rem/1 var(--ft-font-display);transition:transform var(--ft-dur-2) var(--ft-ease-out)}
+.v4-chips li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ft-green)}
+.v4-chips li:nth-child(3n+2){background:var(--ft-citron-tint)}
+.v4-chips li:nth-child(3n+2)::before{background:var(--ft-citron)}
+.v4-chips li:nth-child(3n){background:var(--ft-panel)}
+.v4-chips li:hover{transform:translateY(-2px) rotate(-1deg)}
+.v4-note{font-size:.9375rem;color:var(--ft-muted)}
+.v4-uses__grid .v4-photo{max-width:420px;justify-self:center;width:100%}
+@media (min-width:56em){.v4-uses__grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}.v4-uses__grid .v4-photo{justify-self:start}}
+@media (max-width:39.99em){.v4-uses__grid .v4-photo img{aspect-ratio:4/3;object-position:50% 22%}}
+
+/* two widgets stay light */
+.v4-bench-fix{}
+.ft-v4 #bench{padding-block:clamp(28px,5vw,56px)}
+.ft-v4 #truth{padding-block:clamp(28px,5vw,56px)}
+
+/* closing CTA */
+.v4-close{background:var(--ft-oasis-tint)}
+.v4-close__grid{display:grid;gap:24px;align-items:center}
+.v4-close__copy{display:grid;gap:14px;justify-items:start}
+.v4-close .ft-req{margin:0;max-width:30rem}
+.v4-close .v4-photo{max-width:380px;justify-self:center;width:100%}
+.v4-close .v4-photo::before{background:var(--ft-oasis)}
+@media (min-width:56em){.v4-close__grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px}.v4-close .v4-photo{justify-self:end}}
+@media (max-width:39.99em){.v4-close .v4-photo img{aspect-ratio:4/3;object-position:50% 25%}.v4-close .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){.v4-chips li:hover{transform:none}}
