@@ -693,8 +693,7 @@ input[type="range"]{width:100%;min-height:44px;accent-color:var(--ft-green)}
 @media print{.ft-bar,.ft-hdr,.ft-dlg{display:none!important}}
 }
 </style>
-<link rel="preload" as="image" href="img/hero-film-poster.jpg" media="(min-width:1100px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/hero-andrea-cut-poster.jpg" media="(max-width:1099.98px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-andrea-cut-poster.jpg" fetchpriority="high">
 <link rel="stylesheet" href="x3d.css">
 <link rel="stylesheet" href="x3d-plus.css">
 <link rel="stylesheet" href="trust.css">
@@ -705,7 +704,7 @@ input[type="range"]{width:100%;min-height:44px;accent-color:var(--ft-green)}
 <link rel="stylesheet" href="v4.css">
 <link rel="stylesheet" href="v5.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":["Organization","FinancialService"],"@id":"https://loanbud.com/#organization","name":"LoanBud","legalName":"LoanBud, Inc.","url":"https://loanbud.com/","logo":{"@type":"ImageObject","url":"https://loanbud.com/wp-content/uploads/2023/02/loanbud-logo.png"},"telephone":"+1-484-562-6283","email":"info@loanbud.com","contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+1-484-562-6283","email":"info@loanbud.com","areaServed":"US","availableLanguage":"en"},"sameAs":["https://www.linkedin.com/company/loanbud/","https://www.instagram.com/loanbud/","https://www.facebook.com/loanbud/","https://www.tiktok.com/@loanbud"]},{"@type":"WebPage","@id":"https://loanbud.com/lp/sba-fasttrack-by-loanbud/#webpage","name":"SBA FastTrack®: Up to $350K, 10-Year Terms | LoanBud","description":"SBA financing from LoanBud: $100,000 to $350,000 for working capital or eligible debt refinance, repaid over 10 years. Funding in 14 to 30 days, depending on your documents. Subject to lender review.","url":"https://loanbud.com/lp/sba-fasttrack-by-loanbud/","inLanguage":"en-US","about":{"@id":"https://loanbud.com/lp/sba-fasttrack-by-loanbud/#program"},"publisher":{"@id":"https://loanbud.com/#organization"},"dateModified":"2026-11-30"},{"@type":["FinancialProduct","LoanOrCredit"],"@id":"https://loanbud.com/lp/sba-fasttrack-by-loanbud/#program","name":"SBA FastTrack®","url":"https://loanbud.com/lp/sba-fasttrack-by-loanbud/","description":"SBA FastTrack® is LoanBud's SBA financing for established businesses. It offers $100,000 to $350,000 for working capital or eligible debt refinance, repaid over 10 years. Funding typically takes 14 to 30 days depending on document submission, and can arrive in as little as 14 days on smaller amounts (typical timing, not a guarantee). Approval is not guaranteed and is subject to lender review.","provider":{"@id":"https://loanbud.com/#organization"},"amount":{"@type":"MonetaryAmount","currency":"USD","minValue":100000,"maxValue":350000},"loanTerm":{"@type":"QuantitativeValue","value":10,"unitCode":"ANN","unitText":"years"},"serviceType":"Working capital and eligible business debt refinance","audience":{"@type":"BusinessAudience","audienceType":"Established businesses"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":["Organization","FinancialService"],"@id":"https://loanbud.com/#organization","name":"LoanBud","legalName":"LoanBud, Inc.","url":"https://loanbud.com/","logo":{"@type":"ImageObject","url":"https://loanbud.com/wp-content/uploads/2023/02/loanbud-logo.png"},"telephone":"+1-484-562-6283","email":"info@loanbud.com","contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+1-484-562-6283","email":"info@loanbud.com","areaServed":"US","availableLanguage":"en"},"sameAs":["https://www.linkedin.com/company/loanbud/","https://www.instagram.com/loanbud/","https://www.facebook.com/loanbud/","https://www.tiktok.com/@loanbud"]},{"@type":"WebPage","@id":"https://loanbud.com/lp/sba-fasttrack-by-loanbud/#webpage","name":"SBA FastTrack®: Up to $350K, 10-Year Terms | LoanBud","description":"SBA financing from LoanBud: $100,000 to $350,000 for working capital or eligible debt refinance, repaid over 10 years. Funding in 14 to 30 days, depending on your documents. Subject to lender review.","url":"https://loanbud.com/lp/sba-fasttrack-by-loanbud/","inLanguage":"en-US","about":{"@id":"https://loanbud.com/lp/sba-fasttrack-by-loanbud/#program"},"publisher":{"@id":"https://loanbud.com/#organization"},"dateModified":"2026-11-30"},{"@type":["FinancialProduct","LoanOrCredit"],"@id":"https://loanbud.com/lp/sba-fasttrack-by-loanbud/#program","name":"SBA FastTrack®","url":"https://loanbud.com/lp/sba-fasttrack-by-loanbud/","description":"SBA FastTrack® is LoanBud's SBA financing for established businesses. It offers $100,000 to $350,000 for working capital or eligible debt refinance, repaid over 10 years. Funding typically takes 14 to 30 days, depending on documents (typical timing, not a guarantee). Approval is not guaranteed and is subject to lender review.","provider":{"@id":"https://loanbud.com/#organization"},"amount":{"@type":"MonetaryAmount","currency":"USD","minValue":100000,"maxValue":350000},"loanTerm":{"@type":"QuantitativeValue","value":10,"unitCode":"ANN","unitText":"years"},"serviceType":"Working capital and eligible business debt refinance","audience":{"@type":"BusinessAudience","audienceType":"Established businesses"}}]}
 </script>
 </head>
 <body class="ft-v3 ft-tt ft-v4 ft-v5">
@@ -736,6 +735,13 @@ input[type="range"]{width:100%;min-height:44px;accent-color:var(--ft-green)}
 
 <section id="hero" class="v5-hero" aria-labelledby="h1">
   <div class="v4-wrap v5-hero__grid">
+    <figure class="v4-film v5-film">
+      <video id="v4-video" muted loop playsinline autoplay preload="auto" poster="img/hero-andrea-cut-poster.jpg" aria-label="A bakery owner does the paperwork, talks to a loan specialist and imagines what comes next">
+        <source src="img/hero-andrea-cut-720.mp4" type="video/mp4">
+      </video>
+      <button type="button" class="v4-film__btn" id="v4-playpause" aria-label="Pause the film"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
+      <figcaption class="v4-film__cap">Illustrative film. The people shown are not LoanBud customers or staff.</figcaption>
+    </figure>
     <div class="v5-hero__copy">
       <p class="v4-pill">SBA FastTrack®</p>
       <h1 id="h1"><span data-ft-h1a>Cash to</span> <span data-ft-h1b>grow</span></h1>
@@ -746,14 +752,7 @@ input[type="range"]{width:100%;min-height:44px;accent-color:var(--ft-green)}
         <p class="ft-req">Prequalification is not a loan approval or commitment to lend. Financing is subject to lender review.</p>
       </div>
     </div>
-    <figure class="v4-film v5-film">
-      <video id="v4-video" muted loop playsinline autoplay preload="auto" poster="img/hero-andrea-cut-poster.jpg" aria-label="A bakery owner does the paperwork, talks to a loan specialist and imagines what comes next">
-        <source src="img/hero-andrea-cut-720.mp4" type="video/mp4">
-      </video>
-      <button type="button" class="v4-film__btn" id="v4-playpause" aria-pressed="false" aria-label="Pause the film"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
-      <figcaption class="v4-film__cap">Illustrative film. The people shown are not LoanBud customers or staff.</figcaption>
-    </figure>
-  </div>
+      </div>
 </section>
 
 <section class="v5-facts" aria-label="The program in numbers">
@@ -770,45 +769,45 @@ input[type="range"]{width:100%;min-height:44px;accent-color:var(--ft-green)}
   <div class="v4-wrap">
     <p class="v5-uses__k">For businesses already up and running</p>
     <h2 id="uses-t">What would you do with it?</h2>
-    <div class="v5-car" id="v5-car" role="region" aria-roledescription="carousel" aria-label="Ways owners use the funds">
-      <ul class="v5-track" id="v5-track" tabindex="0" aria-label="Swipe or use the arrows">
-        <li class="v5-slide" id="u1" role="group" aria-roledescription="slide" aria-label="1 of 6">
+    <div class="v5-car" id="v5-car" role="region" aria-roledescription="carousel" aria-label="What would you do with it">
+      <div class="v5-track" id="v5-track" role="group" tabindex="0" aria-label="Ways owners use the funds. Swipe or use the arrow keys">
+        <div class="v5-slide" id="u1" role="group" aria-roledescription="slide" aria-label="1 of 6">
           <span class="v5-w1">Big</span>
           <figure class="v5-arch"><img src="img/florist-bouquet-handoff-1200.webp" width="1200" height="680" loading="eager" decoding="async" alt="A florist hands a wrapped bouquet to a customer at her shop door" style="object-position:50% 40%"></figure>
           <span class="v5-w2">orders</span>
           <p class="v5-cap">Buy the stock and supplies now. Get paid later.</p>
-        </li>
-        <li class="v5-slide" id="u2" role="group" aria-roledescription="slide" aria-label="2 of 6">
+        </div>
+        <div class="v5-slide" id="u2" role="group" aria-roledescription="slide" aria-label="2 of 6">
           <span class="v5-w1">Busy</span>
           <figure class="v5-arch"><img src="img/padeira-cafe.jpg" width="960" height="1200" loading="lazy" decoding="async" alt="A baker in her busy cafe laughs while looking at her phone" style="object-position:50% 30%"></figure>
           <span class="v5-w2">season</span>
           <p class="v5-cap">Stock up before the rush hits.</p>
-        </li>
-        <li class="v5-slide" id="u3" role="group" aria-roledescription="slide" aria-label="3 of 6">
+        </div>
+        <div class="v5-slide" id="u3" role="group" aria-roledescription="slide" aria-label="3 of 6">
           <span class="v5-w1">Time to</span>
           <figure class="v5-arch"><img src="img/florist-duo-laughing-1200.webp" width="1200" height="1000" loading="lazy" decoding="async" alt="A young florist and her older partner laugh over a table of tulips and roses" style="object-position:50% 38%"></figure>
           <span class="v5-w2">hire</span>
           <p class="v5-cap">Fund your next hire and grow the team.</p>
-        </li>
-        <li class="v5-slide" id="u4" role="group" aria-roledescription="slide" aria-label="4 of 6">
+        </div>
+        <div class="v5-slide" id="u4" role="group" aria-roledescription="slide" aria-label="4 of 6">
           <span class="v5-w1">Time for an</span>
           <figure class="v5-arch"><img src="img/team-crew.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="A smiling crew leader talks with her team beside their work truck" style="object-position:50% 35%"></figure>
           <span class="v5-w2">upgrade</span>
           <p class="v5-cap">Better equipment. A bigger truck. A better business.</p>
-        </li>
-        <li class="v5-slide" id="u5" role="group" aria-roledescription="slide" aria-label="5 of 6">
+        </div>
+        <div class="v5-slide" id="u5" role="group" aria-roledescription="slide" aria-label="5 of 6">
           <span class="v5-w1">Ready to</span>
           <figure class="v5-arch"><img src="img/successors-florist.webp" width="800" height="1205" loading="lazy" decoding="async" alt="A florist holding roses and her older partner smiling in their flower shop" style="object-position:50% 40%"></figure>
           <span class="v5-w2">expand</span>
           <p class="v5-cap">More space, more capacity, more customers.</p>
-        </li>
-        <li class="v5-slide" id="u6" role="group" aria-roledescription="slide" aria-label="6 of 6">
+        </div>
+        <div class="v5-slide" id="u6" role="group" aria-roledescription="slide" aria-label="6 of 6">
           <span class="v5-w1">Refinance</span>
           <figure class="v5-arch"><img src="img/team-signing.webp" width="1200" height="1000" loading="lazy" decoding="async" alt="A smiling owner signs paperwork with her advisory team at a sunlit table" style="object-position:50% 50%"></figure>
           <span class="v5-w2">eligible debt</span>
           <p class="v5-cap">Eligibility and lender review apply.</p>
-        </li>
-      </ul>
+        </div>
+      </div>
       <div class="v5-ctl">
         <button type="button" class="v5-arr" id="v5-prev" aria-label="Previous">&larr;</button>
         <div class="v5-dots" id="v5-dots" role="group" aria-label="Choose a slide"></div>
@@ -876,7 +875,7 @@ input[type="range"]{width:100%;min-height:44px;accent-color:var(--ft-green)}
 <section id="specialist" class="v5-spec" aria-labelledby="spec-t">
   <div class="v4-wrap">
     <div class="v5-spec__card">
-      <figure class="v5-spec__ph"><img src="img/advisor-roundtable-800.webp" width="800" height="800" loading="lazy" decoding="async" alt="An advisor and two business owners talk around a table in a bright office"></figure>
+      <figure class="v5-spec__ph"><img src="img/advisor-roundtable-800.webp" width="800" height="800" loading="lazy" decoding="async" alt="An advisor and two business owners talk around a table in a bright office"><figcaption class="v5-spec__cap">Illustrative image. The people shown are not LoanBud staff.</figcaption></figure>
       <div class="v5-spec__copy">
         <p class="v5-spec__k">Your specialist</p>
         <h2 id="spec-t">One person.<span>Start to finish.</span></h2>
@@ -903,14 +902,14 @@ input[type="range"]{width:100%;min-height:44px;accent-color:var(--ft-green)}
 </div></li>
 <li class="tr-card" data-answer="myth"><div class="tr-card__in">
 <div class="tr-face tr-face--front"><span class="tr-kicker">Card 2 of 4</span><p class="tr-claim" id="tr-c2">&ldquo;SBA financing always takes months.&rdquo;</p><div class="tr-btns" role="group" aria-labelledby="tr-c2"><button type="button" data-guess="myth">Myth</button><button type="button" data-guess="fact">Fact</button></div></div>
-<div class="tr-face tr-face--back" data-v="myth"><span class="tr-verdict" tabindex="-1"><b>Myth</b></span><span class="tr-you" aria-live="polite"></span><p class="tr-answer">Typically 14 to 30 days, depending on your documents. As little as 14 days on smaller amounts. Typical timing, not a guarantee.</p><button type="button" class="tr-again">Flip back</button></div>
+<div class="tr-face tr-face--back" data-v="myth"><span class="tr-verdict" tabindex="-1"><b>Myth</b></span><span class="tr-you" aria-live="polite"></span><p class="tr-answer">14 to 30 days, depending on your documents. Typical timing, not a guarantee.</p><button type="button" class="tr-again">Flip back</button></div>
 </div></li>
 <li class="tr-card" data-answer="fact"><div class="tr-card__in">
 <div class="tr-face tr-face--front"><span class="tr-kicker">Card 3 of 4</span><p class="tr-claim" id="tr-c3">&ldquo;You can use it to refinance eligible business debt.&rdquo;</p><div class="tr-btns" role="group" aria-labelledby="tr-c3"><button type="button" data-guess="myth">Myth</button><button type="button" data-guess="fact">Fact</button></div></div>
 <div class="tr-face tr-face--back" data-v="fact"><span class="tr-verdict" tabindex="-1"><b>Fact</b></span><span class="tr-you" aria-live="polite"></span><p class="tr-answer">Eligible business debt can be refinanced. It depends on the debt and on lender review, and savings are not guaranteed.</p><button type="button" class="tr-again">Flip back</button></div>
 </div></li>
 <li class="tr-card" data-answer="fact"><div class="tr-card__in">
-<div class="tr-face tr-face--front"><span class="tr-kicker">Card 4 of 4</span><p class="tr-claim" id="tr-c5">&ldquo;One person can guide you from the first call to funding.&rdquo;</p><div class="tr-btns" role="group" aria-labelledby="tr-c5"><button type="button" data-guess="myth">Myth</button><button type="button" data-guess="fact">Fact</button></div></div>
+<div class="tr-face tr-face--front"><span class="tr-kicker">Card 4 of 4</span><p class="tr-claim" id="tr-c4">&ldquo;One person can guide you from the first call to funding.&rdquo;</p><div class="tr-btns" role="group" aria-labelledby="tr-c4"><button type="button" data-guess="myth">Myth</button><button type="button" data-guess="fact">Fact</button></div></div>
 <div class="tr-face tr-face--back" data-v="fact"><span class="tr-verdict" tabindex="-1"><b>Fact</b></span><span class="tr-you" aria-live="polite"></span><p class="tr-answer">An assigned LoanBud loan specialist with SBA experience stays with you from application to funding. A secure portal shows what's needed and what's next.</p><button type="button" class="tr-again">Flip back</button></div>
 </div></li>
 </ul>
@@ -987,7 +986,7 @@ input[type="range"]{width:100%;min-height:44px;accent-color:var(--ft-green)}
   <div class="ft-dlg__body">
     <div class="ft-funnel__art" aria-hidden="true"><img src="img/florists-laughing-800.webp" width="800" height="436" alt="" loading="lazy" decoding="async"></div>
     <div class="ft-funnel__main">
-      <p data-preview-note role="note" style="margin:0 0 14px;padding:10px 12px;border-radius:10px;background:#FFF6DB;color:#4A3A00;font:600 .8125rem/1.45 var(--ft-font-body,system-ui,sans-serif)">Preview only: this form is not connected yet. Nothing you enter is sent or stored, and no one will call.</p>
+      <p data-preview-note role="note" style="margin:0 0 14px;padding:10px 12px;border-radius:10px;background:#FFF6DB;color:#4A3A00;font:600 .8125rem/1.45 var(--ft-font-body,system-ui,sans-serif)">Preview only: this form is not connected yet. Nothing you enter is sent, and no one will call.</p>
             <form id="ft-form" action="#" method="post" novalidate>
         <ol class="ft-prog" id="ft-prog" aria-label="Progress, 4 steps"><li aria-current="step"></li><li></li><li></li><li></li></ol>
         <p class="ft-stepl" id="ft-stepl" style="margin-top:12px">Step 1 of 4</p>
@@ -1030,7 +1029,7 @@ input[type="range"]{width:100%;min-height:44px;accent-color:var(--ft-green)}
         </fieldset>
         <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term">
         <input type="hidden" name="gclid"><input type="hidden" name="fbclid"><input type="hidden" name="msclkid">
-        <input type="hidden" name="page_variant" value="fasttrack-v1"><input type="hidden" name="landing_url"><input type="hidden" name="referrer">
+        <input type="hidden" name="page_variant" value="fasttrack-v5-andrea"><input type="hidden" name="landing_url"><input type="hidden" name="referrer">
         <input type="hidden" name="intent"><input type="hidden" name="est_amount"><input type="hidden" name="headline_variant">
         <div class="ft-hp" aria-hidden="true"><label for="ft-hp">Website</label><input id="ft-hp" name="website" tabindex="-1" autocomplete="off"></div>
         <p class="ft-err" id="err-submit" role="alert" hidden style="margin-top:12px">We couldn't send that just now. Please try again, or call (484) 562-6283.</p>
@@ -1605,7 +1604,7 @@ addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { try
 (function(){var v=document.getElementById('v4-video'),b=document.getElementById('v4-playpause');if(!v||!b)return;
 var save=false;try{save=!!(navigator.connection&&navigator.connection.saveData)}catch(e){}
 var userPaused=false;
-function set(p){b.setAttribute('aria-pressed',String(!p));b.setAttribute('aria-label',p?'Pause the film':'Play the film');b.innerHTML=p?'<svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>':'<svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>'}
+function set(p){b.setAttribute('aria-label',p?'Pause the film':'Play the film');b.innerHTML=p?'<svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>':'<svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>'}
 function go(){if(userPaused||save||!v.paused)return;var pr=v.play();if(pr&&pr.then)pr.then(function(){set(true)}).catch(function(){set(false)})}
 v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');
 if(save){v.removeAttribute('autoplay');v.pause();set(false)}else{set(true);go();v.addEventListener('loadeddata',go);v.addEventListener('canplay',go);
@@ -1627,6 +1626,13 @@ document.getElementById('v5-next').addEventListener('click',function(){go(cur+1)
 var t;tr.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){var w=sl[0].getBoundingClientRect().width||1;mark(Math.max(0,Math.min(n-1,Math.round(tr.scrollLeft/w))))},80)},{passive:true});
 tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
 mark(0)})();
+</script>
+<script>
+(function(){var h=document.getElementById('h1');if(h){var n=(h.textContent||'').trim().length;if(n>26)h.classList.add('v5-long')}
+var v=document.getElementById('v4-video'),b=document.getElementById('v4-playpause'),html=document.documentElement;if(!v||!b||!window.MutationObserver)return;
+var was=html.classList.contains('is-locked');
+new MutationObserver(function(){var now=html.classList.contains('is-locked');if(now===was)return;was=now;
+if(now){v.pause()}else if(b.getAttribute('aria-label')==='Pause the film'){var p=v.play();if(p&&p.catch)p.catch(function(){})}}).observe(html,{attributes:true,attributeFilter:['class']})})();
 </script>
 </body>
 </html>
