@@ -1,0 +1,121 @@
+/* v5.css - Andrea layout (teal hero band, facts strip, uses carousel, specialist, mint myth-or-fact, gradient close) with our two lead magnets, two CTAs and funnel. Built on the v3/v4 tokens. */
+body.ft-v5{background:#fff}
+.v5-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header floats over the hero band */
+.v5-hdr{position:absolute;z-index:5;inset:0 0 auto 0;padding-block:18px}
+.v5-hdr .v4-logo img{display:block}
+
+/* hero band */
+.v5-hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(140deg,var(--ft-lake) 0%,#06505A 52%,#08804F 100%);padding:84px 0 clamp(36px,6vw,72px)}
+.v5-hero::after{content:"";position:absolute;right:-12%;bottom:-30%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(0,163,91,.38),rgba(0,163,91,0) 62%);pointer-events:none}
+.v5-hero__grid{position:relative;z-index:1;display:grid;gap:26px;align-items:center}
+.v5-hero__copy{display:grid;gap:16px;justify-items:start}
+.v5-hero .v4-pill{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.v5-hero h1{font:800 clamp(2.7rem,1.2rem + 7.6vw,6.2rem)/.94 var(--ft-font-display);letter-spacing:-.035em;text-transform:uppercase;color:#fff;text-wrap:balance}
+.v5-lead{font:500 var(--ft-fs-lead)/1.4 var(--ft-font-display);color:rgba(255,255,255,.92);max-width:26rem}
+.v5-hero .v4-cta{margin-top:6px}
+.v5-hero .btn--primary{background:var(--ft-green);color:var(--ft-ink);box-shadow:0 14px 30px -14px rgba(0,163,91,.9)}
+.v5-hero .btn--primary:hover{background:var(--ft-green-hover)}
+.v5-hero .ft-req{color:rgba(255,255,255,.74);max-width:26rem;margin:0}
+.v5-film{position:relative;margin:0;width:100%;max-width:440px;justify-self:center}
+.v5-film::before{display:none}
+.v5-film video{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px;background:var(--ft-lake);box-shadow:0 36px 80px -34px rgba(0,0,0,.65);outline:1px solid rgba(255,255,255,.18);outline-offset:-1px}
+.v5-film .v4-film__btn{right:14px;bottom:14px}
+.v5-film .v4-film__cap{color:rgba(255,255,255,.72)}
+@media (min-width:56em){.v5-hero__grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px}.v5-film{justify-self:end}}
+@media (max-width:30em){.v5-hero .btn{width:100%}}
+
+/* facts strip */
+.v5-facts{padding-block:clamp(20px,3.5vw,36px) 0}
+.v5-facts .v4-facts{max-width:none;margin:0}
+@media (max-width:40em){.v5-facts .v4-facts{grid-template-columns:1fr}.v5-facts .v4-facts li{grid-template-columns:auto 1fr;align-items:baseline;column-gap:12px}}
+
+/* uses carousel */
+.v5-uses{background:linear-gradient(180deg,#fff 0%,#EFFBF4 55%,#E4F8EC 100%);margin-top:clamp(24px,4vw,44px);padding-block:clamp(28px,5vw,56px)}
+.v5-uses__k{font:700 .8125rem/1 var(--ft-font-display);letter-spacing:.08em;text-transform:uppercase;color:var(--ft-green);margin:0 0 6px}
+.v5-uses h2{font:700 clamp(1.5rem,1.1rem + 1.6vw,2.25rem)/1.1 var(--ft-font-display);color:var(--ft-ink);letter-spacing:-.02em}
+.v5-car{margin-top:8px}
+.v5-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0;-webkit-overflow-scrolling:touch;list-style:none;margin:0;padding:0}
+.v5-track::-webkit-scrollbar{display:none}
+.v5-track:focus-visible{outline:3px solid var(--ft-green);outline-offset:4px;border-radius:12px}
+.v5-slide{flex:0 0 100%;scroll-snap-align:center;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-areas:"w1 w1" "arch w2" "cap cap";align-items:center;column-gap:clamp(8px,2vw,24px);row-gap:6px;padding:8px 2px 4px}
+.v5-w1,.v5-w2{font:800 clamp(2.6rem,1rem + 9vw,6.4rem)/.92 var(--ft-font-display);letter-spacing:-.04em}
+.v5-w1{grid-area:w1;color:var(--ft-lake)}
+.v5-w2{grid-area:w2;color:var(--ft-oasis);position:relative;z-index:1;margin-left:-14%}
+.v5-arch{grid-area:arch;margin:0;aspect-ratio:4/5;background:var(--ft-lake);border-radius:0 min(46%,200px) 0 0;overflow:hidden;box-shadow:0 26px 50px -30px rgba(5,63,79,.6)}
+.v5-arch img{display:block;width:100%;height:100%;object-fit:cover}
+.v5-cap{grid-area:cap;font:500 1.0625rem/1.4 var(--ft-font-body);color:var(--ft-text);margin-top:8px;max-width:34rem}
+@media (min-width:56em){
+  .v5-slide{grid-template-columns:minmax(0,1fr) minmax(260px,340px) minmax(0,1fr);grid-template-areas:"w1 arch w2" ". cap .";column-gap:0}
+  .v5-w1{text-align:right;padding-right:28px}
+  .v5-w2{margin-left:0;padding-left:28px}
+  .v5-cap{justify-self:center;text-align:center}
+}
+.v5-ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.v5-arr{width:40px;height:40px;border-radius:50%;border:1px solid var(--ft-oasis);background:#fff;color:var(--ft-ink);display:grid;place-items:center;font:600 1.1rem/1 var(--ft-font-display);cursor:pointer}
+.v5-arr:hover{background:var(--ft-ink);color:#fff;border-color:var(--ft-ink)}
+.v5-arr:focus-visible{outline:3px solid var(--ft-green);outline-offset:2px}
+.v5-dots{display:flex;gap:7px}
+.v5-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#BFE3D0;cursor:pointer;transition:width var(--ft-dur-2) var(--ft-ease-out),background var(--ft-dur-2)}
+.v5-dots button[aria-current="true"]{width:24px;border-radius:8px;background:var(--ft-green)}
+.v5-dots button:focus-visible{outline:3px solid var(--ft-green);outline-offset:3px}
+.v5-uses .v4-note{text-align:center;margin-top:10px}
+
+/* the two widgets keep our logic; her mint panel and gradient result card */
+.ft-v5 #bench{padding-block:clamp(28px,5vw,56px)}
+.ft-v5 #bench .ft-bench__head h2{font:700 clamp(1.9rem,1.2rem + 3vw,3.25rem)/1.05 var(--ft-font-display);color:#0C3B2C;letter-spacing:-.02em}
+.ft-v5 #bench .ft-w{background:#F1FAF5;border:0;border-radius:32px}
+.ft-v5 #bench .ft-pay__out{background:linear-gradient(150deg,#118B5E 0%,#0B6772 100%);color:#fff;border-radius:24px;box-shadow:0 26px 50px -26px rgba(5,63,79,.7)}
+.ft-v5 #bench .ft-pay__out .ft-big,.ft-v5 #bench .ft-pay__out .ft-pay-line,.ft-v5 #bench .ft-pay__out .ft-assumed,.ft-v5 #bench .ft-pay__out .ft-coincap{color:#fff}
+.ft-v5 #bench .ft-pay__out .ft-honest{background:#fff;color:var(--ft-ink);border-radius:14px;padding:12px 14px}
+
+/* specialist */
+.v5-spec{padding-block:clamp(28px,5vw,64px)}
+.v5-spec__card{display:grid;gap:24px;align-items:center;background:var(--ft-oasis-tint);border-radius:32px;padding:clamp(18px,3.5vw,44px)}
+.v5-spec__ph{margin:0;max-width:380px;width:100%;justify-self:center;background:var(--ft-green);border-radius:0 min(46%,190px) 0 0;overflow:hidden;aspect-ratio:1;box-shadow:0 26px 50px -30px rgba(5,63,79,.6)}
+.v5-spec__ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.v5-spec__copy{display:grid;gap:14px;justify-items:start}
+.v5-spec__k{font:700 .8125rem/1 var(--ft-font-display);letter-spacing:.1em;text-transform:uppercase;color:var(--ft-green);margin:0}
+.v5-spec h2{font:800 clamp(2rem,1.2rem + 3.6vw,3.6rem)/1 var(--ft-font-display);letter-spacing:-.03em;color:var(--ft-ink)}
+.v5-spec h2 span{display:block;color:var(--ft-green)}
+.v5-spec__p{color:var(--ft-text);max-width:30rem}
+.v5-steps{display:grid;gap:10px;width:100%;max-width:32rem;counter-reset:s;list-style:none;margin:0;padding:0}
+.v5-steps li{counter-increment:s;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;background:#fff;border-radius:16px;padding:12px 16px}
+.v5-steps li::before{content:counter(s);grid-row:span 2;width:30px;height:30px;border-radius:50%;background:#0F6F4D;color:#fff;display:grid;place-items:center;font:700 .9rem/1 var(--ft-font-display)}
+.v5-steps b{font:700 1rem/1.2 var(--ft-font-display);color:var(--ft-ink)}
+.v5-steps span{font-size:.875rem;line-height:1.3;color:var(--ft-muted)}
+@media (min-width:56em){.v5-spec__card{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px}}
+
+/* myth or fact on mint */
+.ft-v5 #truth{background:#E4F8EC}
+
+/* close band */
+.v5-close{position:relative;overflow:hidden;color:#fff;background:linear-gradient(115deg,#06B05F -10%,#0A7358 38%,var(--ft-lake) 78%);padding-block:clamp(40px,7vw,88px)}
+.v5-close__grid{display:grid;gap:20px;align-items:center}
+.v5-close h2{font:800 clamp(3rem,1.4rem + 8vw,7rem)/.92 var(--ft-font-display);letter-spacing:-.04em;color:#fff}
+.v5-close__copy{display:grid;gap:14px;justify-items:start}
+.v5-close .v5-lead{max-width:24rem}
+.v5-close .btn--primary{background:var(--ft-green);color:var(--ft-ink);box-shadow:0 0 0 3px rgba(255,255,255,.9),0 16px 34px -14px rgba(0,0,0,.5)}
+.v5-close .btn--primary:hover{background:var(--ft-green-hover)}
+.v5-close .ft-req{color:rgba(255,255,255,.8);max-width:30rem;margin:0}
+@media (min-width:56em){.v5-close__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
+@media (max-width:30em){.v5-close .btn{width:100%}}
+
+@media (prefers-reduced-motion:reduce){.v5-track{scroll-behavior:auto}.v5-dots button{transition:none}}
+
+/* result card padding and her teal myth-or-fact cards */
+.ft-v5 #bench .ft-pay__out{padding:clamp(18px,2.6vw,30px)}
+.ft-v5 #truth .tr-face--front{background:linear-gradient(165deg,#0A9A5A 0%,#06705A 55%,#053F4F 100%);box-shadow:0 22px 40px -26px rgba(5,63,79,.7)}
+.ft-v5 #truth .tr-face--front .tr-kicker{color:rgba(255,255,255,.8)}
+.ft-v5 #truth .tr-face--front .tr-claim{color:#fff;font-size:1.375rem}
+.ft-v5 #truth .tr-face--front .tr-btns button{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.ft-v5 #truth .tr-face--front .tr-btns button:hover{background:rgba(255,255,255,.16)}
+
+/* mobile tuning: shorter film so the headline and the button sit in the first screen; no overlap on the word beside the arch */
+@media (max-width:55.99em){
+  .v5-film video{aspect-ratio:1/1;object-position:50% 28%}
+  .v5-slide{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .v5-w2{margin-left:0}
+}
+.v5-slide .v5-arch{box-shadow:none}
